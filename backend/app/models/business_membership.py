@@ -9,7 +9,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 
@@ -57,4 +57,11 @@ class BusinessMembership(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
+    )
+    user: Mapped["User"] = relationship(
+        back_populates="memberships"
+    )
+
+    business: Mapped["Business"] = relationship(
+        back_populates="memberships"
     )
