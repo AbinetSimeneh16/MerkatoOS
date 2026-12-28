@@ -1,6 +1,12 @@
 from fastapi import APIRouter
 
+from app.api.v1.endpoints import auth
+
+
 api_router = APIRouter()
+
+api_router.include_router(auth.router)
+
 
 @api_router.get("/health")
 def api_health_check():
@@ -8,4 +14,3 @@ def api_health_check():
         "status": "healthy",
         "message": "MerkatoOS API v1 is running"
     }
-    
